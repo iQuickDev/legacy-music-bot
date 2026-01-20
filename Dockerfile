@@ -5,7 +5,7 @@ FROM node:22-alpine
 RUN apk add --no-cache ffmpeg python3 py3-pip
 
 # Install yt-dlp system-wide so ytdlp-nodejs can call it without needing a separate Python runtime
-RUN pip3 install --no-cache-dir yt-dlp
+RUN pip3 install --no-cache-dir yt-dlp --break-system-packages
 
 # Create app directory
 WORKDIR /usr/src/app
