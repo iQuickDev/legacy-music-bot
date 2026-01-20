@@ -1,0 +1,11 @@
+{
+  "prefix": "!",
+  "defaultVolume": 50,
+  "maxVolume": 100,
+  "embedColor": "#FF6B6B",
+  "maxQueueSize": 100,
+  "leaveOnEmpty": true,
+  "leaveOnEmptyDelay": 300000,
+  "supportedFormats": [".mp3", ".wav", ".ogg", ".m4a", ".flac"],
+  "embedThumbnail": "https://i.imgur.com/placeholder.png"
+}

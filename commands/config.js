@@ -1,0 +1,1 @@
+// Config command removed - slash commands don't need runtime prefix changes
