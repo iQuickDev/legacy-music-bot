@@ -1,8 +1,11 @@
 # Use Node.js 22 Alpine for smaller image size
 FROM node:22-alpine
 
-# Install ffmpeg for audio processing
-RUN apk add --no-cache ffmpeg
+# Install ffmpeg and Python for yt-dlp (yt-dlp may require python3 at runtime)
+RUN apk add --no-cache ffmpeg python3 py3-pip
+
+# Install yt-dlp system-wide so ytdlp-nodejs can call it without needing a separate Python runtime
+RUN pip3 install --no-cache-dir yt-dlp
 
 # Create app directory
 WORKDIR /usr/src/app
