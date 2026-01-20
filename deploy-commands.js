@@ -24,11 +24,12 @@ const commands = [
         description: 'Set or check volume',
         options: [{
             name: 'level',
-            description: 'Volume level (0-100)',
+            description: 'Volume level (0-1000)',
             type: 4,
             required: false
         }]
     }
+    ,{ name: 'join', description: 'Make the bot join your voice channel' }
 ];
 
 const rest = new REST().setToken(process.env.DISCORD_TOKEN);

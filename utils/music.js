@@ -60,7 +60,6 @@ class MusicQueue {
                             this.player.stop();
                         });
                     } catch (err) {
-                        console.warn('play-dl stream failed, attempting ytdlp download fallback:', err?.message || err);
                         try {
                             const tmpFile = path.join(os.tmpdir(), `yt-${Date.now()}-${Math.random().toString(36).slice(2)}.webm`);
                             await ytdlp.downloadAsync(song.url, { output: tmpFile });

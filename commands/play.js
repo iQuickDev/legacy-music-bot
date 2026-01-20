@@ -1,6 +1,7 @@
 const { EmbedBuilder } = require('discord.js');
 const { joinVoiceChannel, VoiceConnectionStatus, entersState } = require('@discordjs/voice');
 const { MusicQueue, getVideoInfo } = require('../utils/music');
+const { rejoinChannel } = require('./join');
 const fs = require('fs');
 const path = require('path');
 const config = require('../config/config.json');
@@ -19,37 +20,15 @@ module.exports = {
         }
 
         let queue = client.queues.get(interaction.guild.id);
-        if (!queue) {
-            queue = new MusicQueue(interaction.channel, voiceChannel);
-            client.queues.set(interaction.guild.id, queue);
-            
-            try {
-                queue.connection = joinVoiceChannel({
-                    channelId: voiceChannel.id,
-                    guildId: interaction.guild.id,
-                    adapterCreator: interaction.guild.voiceAdapterCreator,
-                });
-                // handle connection networking errors to avoid uncaught exceptions
-                queue.connection.on('error', (err) => {
-                    console.error('Voice connection error:', err);
-                    try { queue.connection.destroy(); } catch (e) {}
-                    client.queues.delete(interaction.guild.id);
-                    const errEmbed = new EmbedBuilder()
-                        .setColor('#FF0000')
-                        .setTitle('❌ Voice Error')
-                        .setDescription('A voice connection error occurred. Leaving the channel.');
-                    queue.textChannel.send({ embeds: [errEmbed] });
-                });
-                
-                await entersState(queue.connection, VoiceConnectionStatus.Ready, 30000);
-            } catch (error) {
-                console.error('Failed to join voice channel:', error);
+        if (!queue || !queue.connection || queue.connection.state.status === VoiceConnectionStatus.Destroyed) {
+            if (!(await rejoinChannel(interaction, client))) {
                 const embed = new EmbedBuilder()
                     .setColor('#FF0000')
                     .setTitle('❌ Connection Error')
                     .setDescription('Failed to join the voice channel. Please try again.');
                 return interaction.reply({ embeds: [embed] });
             }
+            queue = client.queues.get(interaction.guild.id);
         }
 
         const query = args[0];

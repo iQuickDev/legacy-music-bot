@@ -3,7 +3,7 @@ const config = require('../config/config.json');
 
 module.exports = {
     name: 'volume',
-    description: 'Set or check the volume (0-100)',
+    description: 'Set or check the volume (0-1000)',
     async execute(interaction, args, client) {
         const queue = client.queues.get(interaction.guild.id);
         

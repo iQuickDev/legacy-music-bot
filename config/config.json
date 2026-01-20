@@ -1,7 +1,7 @@
 {
   "prefix": "!",
   "defaultVolume": 50,
-  "maxVolume": 100,
+  "maxVolume": 1000,
   "embedColor": "#FF6B6B",
   "maxQueueSize": 100,
   "leaveOnEmpty": true,
